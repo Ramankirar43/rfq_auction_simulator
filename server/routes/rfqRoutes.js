@@ -1,0 +1,1 @@
+const express = require('express'); const c = require('../controllers/rfqController'); const router = express.Router(); router.post('/rfqs', c.create); router.get('/rfqs', c.list); router.get('/rfqs/:id', c.detail); router.post('/rfqs/:id/bid', c.placeBid); router.get('/rfqs/:id/bids', c.bids); router.get('/rfqs/:id/logs', c.logs); module.exports = router;

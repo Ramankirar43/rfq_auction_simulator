@@ -1,0 +1,1 @@
+function setupAuctionSocket(io){ io.on('connection',(socket)=>{ socket.on('join_auction',(rfqId)=> socket.join('auction_' + rfqId)); socket.on('leave_auction',(rfqId)=> socket.leave('auction_' + rfqId)); }); } module.exports={ setupAuctionSocket };
