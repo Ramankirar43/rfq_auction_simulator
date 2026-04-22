@@ -22,7 +22,14 @@ export default function CreateRfqPage() {
     if (new Date(form.start_time) >= new Date(form.close_time)) return setError('Start time must be before close time');
     if (new Date(form.forced_close_time) <= new Date(form.close_time)) return setError('Forced close must be later than close time');
     if (!form.trigger_types.length) return setError('Select at least one trigger type');
-    await api.post('/rfqs', { ...form, buyer_id: user.id });
+    // await api.post('/rfqs', { ...form, buyer_id: user.id });
+    await api.post('/rfqs', {
+      ...form,
+      buyer_id: user.id,
+      start_time: new Date(form.start_time).toISOString(),
+      close_time: new Date(form.close_time).toISOString(),
+      forced_close_time: new Date(form.forced_close_time).toISOString()
+    });
     nav('/auctions');
   };
   return (
